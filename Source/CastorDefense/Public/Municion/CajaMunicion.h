@@ -8,6 +8,8 @@
 #include "TiposDeDatosComunes/Enum/TamanyoMunicion.h"
 #include "CajaMunicion.generated.h"
 
+class UImage;
+
 UCLASS()
 class CASTORDEFENSE_API ACajaMunicion : public AActor
 {
@@ -30,10 +32,10 @@ public:
 	void SetTamanyoMunicion(ETamanyoMunicion InTamanyoMunicion);
 
 	UFUNCTION(Category = "Getter")
-	UTexture* GetTextura();
+	UImage* GetIcono();
 
 	UFUNCTION(Category = "Setter")
-	void SetTextura(UTexture* InTextura);
+	void SetIcono(UImage* InTextura);
 
 	//FALTA emparentar, ya que la funcionalidad es mas del blueprint que de c++
 	//UFUNCTION(BlueprintImplementableEvent, Category = "Visual")
@@ -56,5 +58,5 @@ private:
 	ETamanyoMunicion TamanyoMunicion;
 
 	UPROPERTY()
-	UTexture* Textura;
+	UImage* Icono;
 };

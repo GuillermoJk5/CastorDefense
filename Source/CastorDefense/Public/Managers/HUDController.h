@@ -6,6 +6,8 @@
 #include "GameFramework/HUD.h"
 #include "HUDController.generated.h"
 
+class UImage;
+class ACajaMunicion;
 class UUserWidget;
 
 UCLASS()
@@ -37,5 +39,11 @@ public:
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
 	void ActualizarBarraDeEnergia(float EnergiaActualizada);
+
+	UFUNCTION(BlueprintCallable, Category = "HUD")
+	void ActualizarInventario(TArray<ACajaMunicion*> Cinturon);
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
+	void ActualizarBarraDeInventario(bool Validdo,int Index, UImage* Icono);
 
 };

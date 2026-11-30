@@ -3,6 +3,7 @@
 
 #include "Managers/HUDController.h"
 #include "Blueprint/UserWidget.h"
+#include "Municion/CajaMunicion.h"
 
 // Sets default values
 AHUDController::AHUDController()
@@ -30,6 +31,23 @@ void AHUDController::BeginPlay()
 
 
 }
+
+void AHUDController::ActualizarInventario(TArray<ACajaMunicion*> Cinturon)
+{
+
+	for (int i = 0; i < Cinturon.Num(); i++) {
+		ACajaMunicion* Caja = Cinturon[i];
+		if (Caja) {
+		
+			ActualizarBarraDeInventario(true,i, Caja->GetIcono());
+
+		}
+	
+			ActualizarBarraDeInventario( false,0, Caja->GetIcono());
+	}
+	
+}
+
 
 void AHUDController::ActualizarEnergia(float Energia, float EnergiaMax)
 {

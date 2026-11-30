@@ -32,14 +32,14 @@ void ACajaMunicion::SetTamanyoMunicion(ETamanyoMunicion InTamanyoMunicion)
 	this->TamanyoMunicion = InTamanyoMunicion;
 }
 
-UTexture* ACajaMunicion::GetTextura()
+UImage* ACajaMunicion::GetIcono()
 {
-	return this->Textura;
+	return this->Icono;
 }
 
-void ACajaMunicion::SetTextura(UTexture* InTextura)
+void ACajaMunicion::SetIcono(UImage* InIcono)
 {
-	this->Textura = InTextura;
+	this->Icono = InIcono;
 }
 
 

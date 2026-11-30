@@ -4,6 +4,7 @@
 #include "Mapa/Nucleo.h"
 #include "Enemigo/Enemigo.h"
 #include "ClaseDeUtilidades.h"
+#include "Municion/CajaMunicion.h"
 
 #include "Components/StaticMeshComponent.h"
 #include <Kismet/GameplayStatics.h>
@@ -80,10 +81,6 @@ void ANucleo::BeginPlay()
 		
 		HUDController->ActualizarEnergia(EnergiaMax, EnergiaMax);
 	}
-	
-	
-	
-	
 	
 }
 

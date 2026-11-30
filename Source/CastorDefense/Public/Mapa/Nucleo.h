@@ -4,9 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "Municion/CajaMunicion.h"
 #include "Nucleo.generated.h"
 
+class ACajaMunicion;
 class AHUDController;
 
 UCLASS()

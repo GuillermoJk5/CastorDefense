@@ -15,6 +15,9 @@ AObjetoColocable::AObjetoColocable()
 	this->CasillaValida = ETipoCasilla::Terreno;
 
 	Activada = false;
+
+	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	RootComponent = Root;
 }
 
 // Called when the game starts or when spawned

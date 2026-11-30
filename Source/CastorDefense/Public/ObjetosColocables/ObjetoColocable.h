@@ -37,6 +37,9 @@ protected:
 	UPROPERTY()
 	ETipoCasilla CasillaValida;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TObjectPtr<USceneComponent> Root;
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

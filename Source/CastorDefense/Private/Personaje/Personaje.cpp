@@ -3,6 +3,7 @@
 #include "Personaje/Personaje.h"
 #include "Personaje/PersonajeInput.h"
 #include "ObjetosColocables/ObjetoColocable.h"
+#include "ObjetosColocables/Generador.h"
 #include "ClaseDeUtilidades.h"
 #include "Mapa/Nucleo.h"
 #include "Mapa/Puente.h"
@@ -66,41 +67,25 @@ void APersonaje::Colocar(ETiposColocables Tipo)
 
 	if (!Casilla.Ocupada) {
 
-		//FALTA
-		//MEJORAR ESTA CHAPUZA
-		switch (Tipo) {
-		
-			case ETiposColocables::Torreta:{
+		AObjetoColocable* ObjetoColocable = GetWorld()->SpawnActorDeferred<AObjetoColocable>(
+			*ClaseObjetoColocable.Find(Tipo),
+			FTransform(FRotator::ZeroRotator, FVector(CoordenadasCasilla.X, CoordenadasCasilla.Y, 100)),
+			nullptr,
+			nullptr,
+			ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn
+		);
+		if (ObjetoColocable) {
+			if (ObjetoColocable->GetCasillaValida() == Casilla.Tipo) {
 
-				ATorreta* CajaMunicion = GetWorld()->SpawnActorDeferred<ATorreta>(
-					ClaseTorreta,
-					FTransform(FRotator::ZeroRotator, FVector(CoordenadasCasilla.X, CoordenadasCasilla.Y, 100)),
-					nullptr,
-					nullptr,
-					ESpawnActorCollisionHandlingMethod::AlwaysSpawn
-				);
-				if (CajaMunicion) {
-					if (CajaMunicion->GetCasillaValida() == Casilla.Tipo) {
+				int a = MundoManager->GetMapaZonas().Find(Cast<AZona>(Casilla.HIDuenyo->GetOwner()));
+				int b = MundoManager->GetMapaZonas()[a]->GetDatosCasillas().Find(Casilla);
 
-						int a = MundoManager->GetMapaZonas().Find(Cast<AZona>(Casilla.HIDuenyo->GetOwner()));
-						int b = MundoManager->GetMapaZonas()[a]->GetDatosCasillas().Find(Casilla);
+				MundoManager->GetMapaZonas()[a]->GetDatosCasillas()[b].Ocupada = true;
 
-						MundoManager->GetMapaZonas()[a]->GetDatosCasillas()[b].Ocupada = true;
+				ObjetoColocable->CalcularEnergiaYActivar();
 
-						CajaMunicion->CalcularEnergiaYActivar();
-
-						CajaMunicion->FinishSpawning(FTransform(FRotator::ZeroRotator, FVector(CoordenadasCasilla.X, CoordenadasCasilla.Y, 100)));
-					}
-				}
-
-				break;
+				ObjetoColocable->FinishSpawning(FTransform(FRotator::ZeroRotator, FVector(CoordenadasCasilla.X, CoordenadasCasilla.Y, 100)));
 			}
-
-			case ETiposColocables::Generador:{
-
-				break;
-			}
-
 		}
 
 	}
@@ -230,6 +215,7 @@ void APersonaje::OnRecargarTriggered(const FInputActionInstance& Instance)
 				
 				if (Instance.GetTriggeredTime() > Timer) {
 					Torreta->Recargar(InventarioCinturon);
+					HUDController->ActualizarInventario(InventarioCinturon);
 					Timer = Instance.GetTriggeredTime() + 2.f;
 				}
 			}
@@ -288,13 +274,14 @@ void APersonaje::OnHandleHit(UPrimitiveComponent* HitComponent, AActor* OtherAct
 			if (item){
 			
 				InventarioCinturon.Insert(CajaMuni, index);
+				
 			}
 
 			index++;
 		}
-
-		//FALTA
+		
 		//INTERFAZ ACTUALIZAR INVENTARIO
+		HUDController->ActualizarInventario(InventarioCinturon);
 
 		UClaseDeUtilidades::ActivarDesactivarActor(CajaMuni, false);
 		CajaMuni->SetActorLocation(FVector(0, 0, -1000));
@@ -316,6 +303,12 @@ void APersonaje::BeginPlay()
 
 	if (APlayerController* PC = Cast<APlayerController>(Controller))
 	{
+
+		if (HUDController = Cast<AHUDController>(PC->GetHUD()), HUDController) {
+			HUDController->ActualizarInventario(TArray<ACajaMunicion*>());
+		}
+
+
 		if(PersonajeInput && PersonajeInput->DefaultMappingContext)
 		{
 			if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))

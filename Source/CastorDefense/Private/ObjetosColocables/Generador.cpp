@@ -5,7 +5,16 @@
 
 void AGenerador::BeginPlay()
 {
-	this->CosteDeEnergia = 5.f;
-
 	Super::BeginPlay();
+}
+
+AGenerador::AGenerador()
+{
+	this->CosteDeEnergia = 5;
+}
+
+void AGenerador::Interactuar()
+{
+	//FALTA
+	//MOSTRAR MENU
 }

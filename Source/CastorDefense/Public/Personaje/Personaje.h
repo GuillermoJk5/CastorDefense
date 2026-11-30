@@ -8,6 +8,7 @@
 #include "InputActionValue.h"
 #include "Personaje.generated.h"
 
+class AObjetoColocable;
 class ATorreta;
 class UInputAction;
 class UPersonajeInput;
@@ -15,6 +16,7 @@ class UMundoManager;
 class ACajaMunicion;
 struct FInputActionValue;
 struct FInputActionInstance;
+class AHUDController;
 
 UCLASS()
 class CASTORDEFENSE_API APersonaje : public ACharacter
@@ -63,7 +65,7 @@ public:
 protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ClaseTorretaASpawn", meta = (AllowPrivateAcces = "true"))
-	TSubclassOf<ATorreta> ClaseTorreta;
+	TMap<ETiposColocables, TSubclassOf<AObjetoColocable>> ClaseObjetoColocable;
 
 	UFUNCTION()
 	void OnHandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
@@ -89,11 +91,9 @@ private:
 	UPROPERTY()
 	TArray<ACajaMunicion*> InventarioCinturon;
 
-	//FALTA INTEFAZ
-	// 
-	//UPROPERTY()
-	//Interfaz* Interfaz;
-
 	UPROPERTY()
 	float Timer = 0.f;
+
+	UPROPERTY()
+	AHUDController* HUDController;
 };
