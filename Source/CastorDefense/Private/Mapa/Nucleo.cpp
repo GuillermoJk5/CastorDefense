@@ -77,10 +77,7 @@ void ANucleo::BeginPlay()
 
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
 	
-	if (HUDController = Cast<AHUDController>(PlayerController->GetHUD()),HUDController) {
-		
-		HUDController->ActualizarEnergia(EnergiaMax, EnergiaMax);
-	}
+	HUDController = Cast<AHUDController>(PlayerController->GetHUD());
 	
 }
 

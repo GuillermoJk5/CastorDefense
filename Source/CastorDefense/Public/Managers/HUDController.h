@@ -6,9 +6,7 @@
 #include "GameFramework/HUD.h"
 #include "HUDController.generated.h"
 
-class UImage;
-class ACajaMunicion;
-class UUserWidget;
+class UUW_Base;
 
 UCLASS()
 class CASTORDEFENSE_API AHUDController : public AHUD
@@ -23,27 +21,41 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	//Widget que queremos crear
+/*	//Widget que queremos crear
 	UPROPERTY(EditDefaultsOnly, Category = "UI")
-	TSubclassOf<UUserWidget> HUDWidgetClass;
+	TSubclassOf<UUW_Base> HUDWidgetClass;
 
 	//Instancia del Widget
 	UPROPERTY(BlueprintReadOnly, Category = "HUD")
-	UUserWidget* HUDWidget;
+	UUW_Base* HUDWidget;
+*/
+	//Lista De WBP
+	UPROPERTY(EditDefaultsOnly, Category = "Widget Manager")
+	TMap<FName, TSubclassOf<UUW_Base>> WidgetClasses;
 
+	//Instancias
+	UPROPERTY(Transient)
+	TMap<FName, UUW_Base*> WidgetInstances;
 
-public:	
+public:	  
 
-	UFUNCTION(BlueprintCallable, Category = "HUD")
+	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
+	UUW_Base* GenerateWidget(FName WidgetName);
+
+	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
+	void SetVisibleWidget(bool Visible,FName WidgetName);
+
+	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
+	UUW_Base* GetWidget(FName WidgetName);
+
+	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
+	void RemoveWidget(FName WidgetName);
+
+	//Interfaz
+	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	void ActualizarEnergia(float Energia, float EnergiaMax);
 
-	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
-	void ActualizarBarraDeEnergia(float EnergiaActualizada);
-
-	UFUNCTION(BlueprintCallable, Category = "HUD")
+	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	void ActualizarInventario(TArray<ACajaMunicion*> Cinturon);
-
-	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
-	void ActualizarBarraDeInventario(bool Validdo,int Index, UImage* Icono);
 
 };

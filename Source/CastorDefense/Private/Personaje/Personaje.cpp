@@ -258,8 +258,7 @@ void APersonaje::ConsumirMunicion(ACajaMunicion* CajaMunicion)
 
 	InventarioCinturon[InventarioCinturon.Find(CajaMunicion)] = nullptr;
 		
-		//FALTA
-		//INTERFAZ ACTUALIZAR INVENTARIO
+	HUDController->ActualizarInventario(InventarioCinturon);
 
 
 }
@@ -304,11 +303,8 @@ void APersonaje::BeginPlay()
 	if (APlayerController* PC = Cast<APlayerController>(Controller))
 	{
 
-		if (HUDController = Cast<AHUDController>(PC->GetHUD()), HUDController) {
-			HUDController->ActualizarInventario(TArray<ACajaMunicion*>());
-		}
-
-
+		HUDController = Cast<AHUDController>(PC->GetHUD());
+		
 		if(PersonajeInput && PersonajeInput->DefaultMappingContext)
 		{
 			if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
@@ -318,7 +314,6 @@ void APersonaje::BeginPlay()
 		}
 	}
 
-	;
 	if(AZonaInicial* ZonaInicial = Cast<AZonaInicial>(UGameplayStatics::GetActorOfClass(GetWorld(), AZonaInicial::StaticClass()))){
 		SetActorLocation(FVector(ZonaInicial->GetActorLocation().X, ZonaInicial->GetActorLocation().Y, ZonaInicial->GetActorLocation().Z + 250.f));
 		InventarioCinturon.SetNum(4);
