@@ -12,14 +12,22 @@ ACajaMunicion::ACajaMunicion()
 
 }
 
+ACajaMunicion::ACajaMunicion(ETipoMunicion InTipoMunicion, ETamanyoMunicion InTamanyoMunicion, UTexture2D* InIcono)
+{
+	TipoMunicion = InTipoMunicion;
+	TamanyoMunicion = InTamanyoMunicion;
+	Icono = InIcono;
+}
+
 ETipoMunicion ACajaMunicion::GetTipoMunicion()
 {
 	return this->TipoMunicion;
 }
 
-void ACajaMunicion::SetTipoMunicion(ETipoMunicion InTipoMunicion)
+ACajaMunicion* ACajaMunicion::SetTipoMunicion(ETipoMunicion InTipoMunicion)
 {
 	this->TipoMunicion = InTipoMunicion;
+	return this;
 }
 
 ETamanyoMunicion ACajaMunicion::GetTamanyoMunicion()
@@ -27,19 +35,21 @@ ETamanyoMunicion ACajaMunicion::GetTamanyoMunicion()
 	return this->TamanyoMunicion;
 }
 
-void ACajaMunicion::SetTamanyoMunicion(ETamanyoMunicion InTamanyoMunicion)
+ACajaMunicion* ACajaMunicion::SetTamanyoMunicion(ETamanyoMunicion InTamanyoMunicion)
 {
 	this->TamanyoMunicion = InTamanyoMunicion;
+	return this;
 }
 
-UImage* ACajaMunicion::GetIcono()
+UTexture2D* ACajaMunicion::GetIcono()
 {
 	return this->Icono;
 }
 
-void ACajaMunicion::SetIcono(UImage* InIcono)
+ACajaMunicion* ACajaMunicion::SetIcono(UTexture2D* InIcono)
 {
 	this->Icono = InIcono;
+	return this;
 }
 
 

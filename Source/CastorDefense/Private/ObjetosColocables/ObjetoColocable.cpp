@@ -24,6 +24,8 @@ AObjetoColocable::AObjetoColocable()
 void AObjetoColocable::BeginPlay()
 {
 	Super::BeginPlay();
+
+	Nucleo = Cast<ANucleo>(UGameplayStatics::GetActorOfClass(GetWorld(), ANucleo::StaticClass()));
 }
 
 // Called every frame
@@ -87,10 +89,6 @@ void AObjetoColocable::DesActivar()
 
 void AObjetoColocable::CalcularEnergiaYActivar()
 {
-	if (!Nucleo) {
-		AActor* BuscoNucleo = UGameplayStatics::GetActorOfClass(GetWorld(), ANucleo::StaticClass());
-		Nucleo = Cast<ANucleo>(BuscoNucleo);
-	}
 	if (Nucleo && Nucleo->ActualizarEnergia(CosteDeEnergia * -1)) {
 		DesActivar();
 	}

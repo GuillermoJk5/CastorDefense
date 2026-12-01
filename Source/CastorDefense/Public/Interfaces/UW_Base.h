@@ -6,6 +6,7 @@
 #include "Blueprint/UserWidget.h"
 #include "UW_Base.generated.h"
 
+class AHUDController;
 /**
  * 
  */
@@ -25,6 +26,9 @@ public:
 //	UFUNCTION(BlueprintNativeEvent, Category = "Widget")
 //	void RefreshWidget();
 
-	
+protected:
+
+	UPROPERTY()
+	AHUDController* HUD;
 	
 };

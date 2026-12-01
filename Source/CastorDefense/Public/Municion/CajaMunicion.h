@@ -19,23 +19,25 @@ public:
 	// Sets default values for this actor's properties
 	ACajaMunicion();
 
+	ACajaMunicion(ETipoMunicion TipoMunicion,ETamanyoMunicion TamanyoMunicion, UTexture2D* Icono);
+
 	UFUNCTION(Category = "Getter")
 	ETipoMunicion GetTipoMunicion();
 
 	UFUNCTION(Category = "Setter")
-	void SetTipoMunicion(ETipoMunicion InTipoMunicion);
+	ACajaMunicion* SetTipoMunicion(ETipoMunicion InTipoMunicion);
 
 	UFUNCTION(Category = "Getter")
 	ETamanyoMunicion GetTamanyoMunicion();
 
 	UFUNCTION(Category = "Setter")
-	void SetTamanyoMunicion(ETamanyoMunicion InTamanyoMunicion);
+	ACajaMunicion* SetTamanyoMunicion(ETamanyoMunicion InTamanyoMunicion);
 
 	UFUNCTION(Category = "Getter")
-	UImage* GetIcono();
+	UTexture2D* GetIcono();
 
 	UFUNCTION(Category = "Setter")
-	void SetIcono(UImage* InTextura);
+	ACajaMunicion* SetIcono(UTexture2D* InIcono);
 
 	//FALTA emparentar, ya que la funcionalidad es mas del blueprint que de c++
 	//UFUNCTION(BlueprintImplementableEvent, Category = "Visual")
@@ -58,5 +60,5 @@ private:
 	ETamanyoMunicion TamanyoMunicion;
 
 	UPROPERTY()
-	UImage* Icono;
+	UTexture2D* Icono;
 };

@@ -5,6 +5,7 @@
 #include "Blueprint/UserWidget.h"
 #include "Interfaces/UW_Base.h"
 #include "Interfaces/UW_InterfazUsuario.h"
+#include <Interfaces/UW_Generador.h>
 
 // Sets default values
 AHUDController::AHUDController()
@@ -21,9 +22,8 @@ void AHUDController::BeginPlay()
 
 	if (UUW_Base* Widget= GenerateWidget(FName("Interfaz"))) {
 
-		Widget->AddToViewport();	
+		SetVisibleWidget(true, Widget);
 	}
-
 
 }
 
@@ -63,27 +63,21 @@ UUW_Base* AHUDController::GenerateWidget(FName WidgetName)
 	return NewWidget;
 }
 
-void AHUDController::SetVisibleWidget(bool Visible, FName WidgetName)
+void AHUDController::SetVisibleWidget(bool Visible, UUW_Base* Widget)
 {
 	if (Visible) {
-	
-		if (UUW_Base* Widget = GenerateWidget(WidgetName))
-		{
-			if (!Widget->IsInViewport())
-			{
-				Widget->AddToViewport();
-			}
 
-			Widget->SetVisibility(ESlateVisibility::Visible);
+		if (!Widget->IsInViewport())
+		{
+			Widget->AddToViewport();
 		}
 
+		Widget->SetVisibility(ESlateVisibility::Visible);
+		Widget->OnWidgetShown();
 	}
 	else {
 
-		if (UUW_Base* Widget = GetWidget(WidgetName))
-		{
-			Widget->SetVisibility(ESlateVisibility::Collapsed);
-		}
+		Widget->SetVisibility(ESlateVisibility::Collapsed);
 
 	}
 
@@ -112,7 +106,6 @@ void AHUDController::RemoveWidget(FName WidgetName)
 }
 
 
-
 //INTERFAZ
 void AHUDController::ActualizarEnergia(float Energia, float EnergiaMax)
 {
@@ -130,6 +123,16 @@ void AHUDController::ActualizarInventario(TArray<ACajaMunicion*> Cinturon)
 		Interfaz->ActualizarInventario(Cinturon);
 	}
 
+}
+
+
+//GENERADOR
+void AHUDController::AbrirMenuGenerador(AGenerador* GeneradorObjetivo)
+{
+	UUW_Generador* Menu = Cast<UUW_Generador>(GenerateWidget("Generador"));
+
+	Menu->AsignarGenerador(GeneradorObjetivo);
+	SetVisibleWidget(true, Menu);
 }
 
 

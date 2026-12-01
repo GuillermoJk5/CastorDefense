@@ -7,6 +7,7 @@
 #include "HUDController.generated.h"
 
 class UUW_Base;
+class AGenerador;
 
 UCLASS()
 class CASTORDEFENSE_API AHUDController : public AHUD
@@ -21,14 +22,6 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-/*	//Widget que queremos crear
-	UPROPERTY(EditDefaultsOnly, Category = "UI")
-	TSubclassOf<UUW_Base> HUDWidgetClass;
-
-	//Instancia del Widget
-	UPROPERTY(BlueprintReadOnly, Category = "HUD")
-	UUW_Base* HUDWidget;
-*/
 	//Lista De WBP
 	UPROPERTY(EditDefaultsOnly, Category = "Widget Manager")
 	TMap<FName, TSubclassOf<UUW_Base>> WidgetClasses;
@@ -37,13 +30,14 @@ protected:
 	UPROPERTY(Transient)
 	TMap<FName, UUW_Base*> WidgetInstances;
 
+
 public:	  
 
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	UUW_Base* GenerateWidget(FName WidgetName);
 
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
-	void SetVisibleWidget(bool Visible,FName WidgetName);
+	void SetVisibleWidget(bool Visible, UUW_Base* Widget);
 
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	UUW_Base* GetWidget(FName WidgetName);
@@ -58,4 +52,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	void ActualizarInventario(TArray<ACajaMunicion*> Cinturon);
 
+	//Generador
+	UFUNCTION()
+	void AbrirMenuGenerador(AGenerador* GeneradorObjetivo);
 };

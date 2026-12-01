@@ -5,6 +5,7 @@
 #include "Enemigo/Enemigo.h"
 #include "ClaseDeUtilidades.h"
 #include "Municion/CajaMunicion.h"
+#include "ObjetosColocables/Generador.h"
 
 #include "Components/StaticMeshComponent.h"
 #include <Kismet/GameplayStatics.h>
@@ -119,13 +120,13 @@ bool ANucleo::ActualizarEnergia(float CosteDeEnergia)
 	return EnergiaRestante >= 0;
 }
 
-void ANucleo::GenerarMunicion(ETipoMunicion TipoMunicion, ETamanyoMunicion TamanyoMunicion, AActor* Generador)
+void ANucleo::GenerarMunicion(AGenerador* Generador, ETipoMunicion TipoMunicion, ETamanyoMunicion TamanyoMunicion, UTexture2D* Icono)
 {
 	//Si ya tenemos una CajaMunicion Inactiva usamos esa , sino creamos una nueva
 	if (MunicionCreada.IsEmpty()) {
 
 		ACajaMunicion* CajaMunicion = GetWorld()->SpawnActorDeferred<ACajaMunicion>(
-			ACajaMunicion::StaticClass(),
+			ClaseCajaMunicion,
 			FTransform(),
 			nullptr,
 			nullptr,
@@ -135,27 +136,36 @@ void ANucleo::GenerarMunicion(ETipoMunicion TipoMunicion, ETamanyoMunicion Taman
 
 			CajaMunicion->SetTipoMunicion(TipoMunicion);
 			CajaMunicion->SetTamanyoMunicion(TamanyoMunicion);
-			//Falta
-			//CajaMunicion->SetIcono(Icono)
+			CajaMunicion->SetIcono(Icono);
 
 			CajaMunicion->FinishSpawning(FTransform(FRotator::ZeroRotator, FVector(Generador->GetActorLocation() + Generador->GetActorForwardVector() * 200.0f)));
 		}
-		else {
+		
 
-			MunicionCreada[0]->SetTipoMunicion(TipoMunicion);
-			MunicionCreada[0]->SetTamanyoMunicion(TamanyoMunicion);
-			//	MunicionCreada[0].SetIcono(Icono);
+	}else {
 
-			MunicionCreada[0]->SetActorLocation(FVector(Generador->GetActorLocation() + Generador->GetActorForwardVector() * 200.0f));
-			UClaseDeUtilidades::ActivarDesactivarActor(MunicionCreada[0], true);
-
-			MunicionCreada.Remove(MunicionCreada[0]);
+			ACajaMunicion* Caja = ObtenerPrimeraMunicion();
+			Caja->SetTipoMunicion(TipoMunicion)->SetTamanyoMunicion(TamanyoMunicion)->SetIcono(Icono);
+			Caja->SetActorLocation(FVector(Generador->GetActorLocation() + Generador->GetActorForwardVector() * 200.0f));
+			UClaseDeUtilidades::ActivarDesactivarActor(Caja, true);
 
 		}
 
+}
+
+//Metodo para la Generacion de Municion
+ACajaMunicion* ANucleo::ObtenerPrimeraMunicion()
+{
+
+	if (MunicionCreada.IsEmpty())
+	{
+		return nullptr;
 	}
 
+	ACajaMunicion* Caja = MunicionCreada[0];
 
+	MunicionCreada.RemoveAt(0);
 
+	return Caja;
 }
 

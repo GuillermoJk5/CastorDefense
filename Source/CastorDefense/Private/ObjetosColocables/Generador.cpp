@@ -2,10 +2,19 @@
 
 
 #include "ObjetosColocables/Generador.h"
+#include "Municion/CajaMunicion.h"
+#include "Managers/HUDController.h"
+#include <Kismet/GameplayStatics.h>
+#include "Mapa/Nucleo.h"
+#include "ClaseDeUtilidades.h"
+
 
 void AGenerador::BeginPlay()
 {
 	Super::BeginPlay();
+
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	HUD = Cast<AHUDController>(PC->GetHUD());
 }
 
 AGenerador::AGenerador()
@@ -15,6 +24,10 @@ AGenerador::AGenerador()
 
 void AGenerador::Interactuar()
 {
-	//FALTA
-	//MOSTRAR MENU
+	HUD->AbrirMenuGenerador(this);
+}
+
+void AGenerador::FabricarMunicion(ETipoMunicion Tipo, ETamanyoMunicion Tamanyo, UTexture2D* Icono)
+{
+	Nucleo->GenerarMunicion(this, Tipo, Tamanyo, Icono);
 }

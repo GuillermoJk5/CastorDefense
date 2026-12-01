@@ -55,7 +55,11 @@ public:
 	bool ActualizarEnergia(float CosteDeEnergia);
 
 	UFUNCTION()
-	void GenerarMunicion(ETipoMunicion TipoMunicion, ETamanyoMunicion TamanyoMunicion, AActor* Generador/*Falta Icono??*/);
+	void GenerarMunicion(AGenerador* Generador, ETipoMunicion TipoMunicion, ETamanyoMunicion TamanyoMunicion, UTexture2D* Icono);
+
+	UFUNCTION()
+	ACajaMunicion* ObtenerPrimeraMunicion();
+
 
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -63,6 +67,9 @@ protected:
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "SpawnZona", meta = (AllowPrivateAcces = "true"))
+	TSubclassOf<ACajaMunicion> ClaseCajaMunicion;
 
 public:	
 	// Called every frame
@@ -84,6 +91,7 @@ private:
 
 	UPROPERTY()
 	AHUDController* HUDController;
+
 	
 
 };

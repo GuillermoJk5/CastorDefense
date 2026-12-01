@@ -29,7 +29,7 @@ public:
 	void ActualizarInventario(TArray<ACajaMunicion*> Cinturon);
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
-	void ActualizarBarraDeInventario(bool Validdo, int Index, UImage* Icono);
+	void ActualizarBarraDeInventario(bool Validdo, int Index, UTexture2D* Icono);
 
 	virtual void OnWidgetShown_Implementation() override;
 };
