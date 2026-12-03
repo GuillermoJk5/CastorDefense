@@ -16,8 +16,10 @@
 #include "Managers/ZonaManager.h"
 #include "Managers/OleadasManager.h"
 
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
+#include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInputComponent.h"
 #include "InputAction.h"
@@ -101,7 +103,6 @@ void APersonaje::ColocarGenerador()
 {
 	Colocar(ETiposColocables::Generador);
 }
-
 
 void APersonaje::Interactuar(const FInputActionValue& Value)
 {
@@ -211,8 +212,7 @@ void APersonaje::OnRecargarTriggered(const FInputActionInstance& Instance)
 		AActor* ActorGolpeado = HitResult.GetActor();
 		if (ActorGolpeado) {
 			if (ATorreta* Torreta =Cast<ATorreta>(ActorGolpeado))
-			{
-				
+			{	
 				if (Instance.GetTriggeredTime() > Timer) {
 					Torreta->Recargar(InventarioCinturon);
 					HUDController->ActualizarInventario(InventarioCinturon);
@@ -248,6 +248,13 @@ APersonaje::APersonaje()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	// Vinculamos el evento de colisión
+	GetCapsuleComponent()->OnComponentHit.AddDynamic(this,&APersonaje::OnHandleHit);
+	GetCapsuleComponent()->OnComponentBeginOverlap.AddDynamic(this, &APersonaje::OnHandleOverlap);
+
+	//Seteamos Variables
+	InventarioCinturon.SetNum(3);
+
 }
 
 void APersonaje::ConsumirMunicion(ACajaMunicion* CajaMunicion)
@@ -263,33 +270,43 @@ void APersonaje::ConsumirMunicion(ACajaMunicion* CajaMunicion)
 
 }
 
+//SER GOLPEADO
 void APersonaje::OnHandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
 	
-	if (ACajaMunicion* CajaMuni = Cast<ACajaMunicion>(OtherActor)) {
-		int index=0;
-		for(ACajaMunicion* item : InventarioCinturon){
-		
-			if (item){
-			
-				InventarioCinturon.Insert(CajaMuni, index);
-				
-			}
+}
 
-			index++;
-		}
+//RECOGER OBJETOS
+void APersonaje::OnHandleOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+
+	if (ACajaMunicion* CajaMuni = Cast<ACajaMunicion>(OtherActor)) {
+
+			int index = 0;
+			for (ACajaMunicion* item : InventarioCinturon) {
+
+				if (!item) {
+
+				InventarioCinturon.Insert(CajaMuni, index);
+				break;
+				}
+
+				index++;	
+			}
 		
+
 		//INTERFAZ ACTUALIZAR INVENTARIO
 		HUDController->ActualizarInventario(InventarioCinturon);
 
 		UClaseDeUtilidades::ActivarDesactivarActor(CajaMuni, false);
 		CajaMuni->SetActorLocation(FVector(0, 0, -1000));
 
-	}else if (ALoot* NuevoLoot = Cast<ALoot>(OtherActor)) {
+	}
+	else if (ALoot* NuevoLoot = Cast<ALoot>(OtherActor)) {
 
 		//FALTAA
 		//AGREGAR LOGICA DE INVENTARIO DE LOOT
-	
+
 	}
 }
 
@@ -316,7 +333,7 @@ void APersonaje::BeginPlay()
 
 	if(AZonaInicial* ZonaInicial = Cast<AZonaInicial>(UGameplayStatics::GetActorOfClass(GetWorld(), AZonaInicial::StaticClass()))){
 		SetActorLocation(FVector(ZonaInicial->GetActorLocation().X, ZonaInicial->GetActorLocation().Y, ZonaInicial->GetActorLocation().Z + 250.f));
-		InventarioCinturon.SetNum(4);
+		
 	}
 	
 }

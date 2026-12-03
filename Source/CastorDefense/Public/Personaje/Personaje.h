@@ -67,8 +67,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ClaseTorretaASpawn", meta = (AllowPrivateAcces = "true"))
 	TMap<ETiposColocables, TSubclassOf<AObjetoColocable>> ClaseObjetoColocable;
 
+	//METOO AL SER GOLPEADO
 	UFUNCTION()
 	void OnHandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
+	
+	//METODO PARA RECOGER OBJETOS
+	UFUNCTION()
+	void OnHandleOverlap(UPrimitiveComponent* OverlappedComponent,AActor* OtherActor,UPrimitiveComponent* OtherComp,int32 OtherBodyIndex,bool bFromSweep,const FHitResult& SweepResult);
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

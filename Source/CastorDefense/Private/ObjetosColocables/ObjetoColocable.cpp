@@ -18,6 +18,8 @@ AObjetoColocable::AObjetoColocable()
 
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComponent = Root;
+
+	Nucleo = Cast<ANucleo>(UGameplayStatics::GetActorOfClass(GetWorld(), ANucleo::StaticClass()));
 }
 
 // Called when the game starts or when spawned
@@ -25,7 +27,6 @@ void AObjetoColocable::BeginPlay()
 {
 	Super::BeginPlay();
 
-	Nucleo = Cast<ANucleo>(UGameplayStatics::GetActorOfClass(GetWorld(), ANucleo::StaticClass()));
 }
 
 // Called every frame
@@ -89,7 +90,8 @@ void AObjetoColocable::DesActivar()
 
 void AObjetoColocable::CalcularEnergiaYActivar()
 {
-	if (Nucleo && Nucleo->ActualizarEnergia(CosteDeEnergia * -1)) {
+	if (!Nucleo->ActualizarEnergia(CosteDeEnergia * -1)) {
+
 		DesActivar();
 	}
 }

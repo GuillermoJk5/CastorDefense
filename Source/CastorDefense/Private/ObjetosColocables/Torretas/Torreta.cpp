@@ -7,6 +7,10 @@
 #include "ObjetosColocables/Torretas/CargadorTorretas.h"
 #include "Mapa/Nucleo.h"
 
+//PARA CAMBIAR MATERIALES
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInterface.h"
+
 #include "Components/ArrowComponent.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -161,6 +165,13 @@ void ATorreta::Recargar(TArray<ACajaMunicion*> CajaMunicion )
 void ATorreta::Disparar()
 {
 	AC_CargadorTorreta->Disparo();
+}
+
+void ATorreta::DesActivar()
+{
+	Super::DesActivar();
+	//FALTA
+	//Agregar Cambio de Mesh para desactivar
 }
 
 

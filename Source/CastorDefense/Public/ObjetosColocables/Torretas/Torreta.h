@@ -78,6 +78,8 @@ public:
 	UFUNCTION()
 	void Disparar();
 
+	virtual void DesActivar() override;
+
 protected:
 
 	// Called when the game starts or when spawned

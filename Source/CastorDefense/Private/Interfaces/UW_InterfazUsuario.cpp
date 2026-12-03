@@ -18,8 +18,11 @@ void UUW_InterfazUsuario::ActualizarInventario(TArray<ACajaMunicion*> Cinturon)
 			ActualizarBarraDeInventario(true, i, Caja->GetIcono());
 
 		}
+		else {
 
-		ActualizarBarraDeInventario(false, 0, Caja->GetIcono());
+			ActualizarBarraDeInventario(false, i, nullptr);
+
+		}
 	}
 }
 
