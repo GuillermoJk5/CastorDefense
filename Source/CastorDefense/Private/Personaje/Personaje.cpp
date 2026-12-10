@@ -85,9 +85,10 @@ void APersonaje::Colocar(ETiposColocables Tipo)
 
 				MundoManager->GetMapaZonas()[a]->GetDatosCasillas()[b].Ocupada = true;
 
+				ObjetoColocable->FinishSpawning(FTransform(FRotator::ZeroRotator, FVector(CoordenadasCasilla.X, CoordenadasCasilla.Y, 100)));
 				ObjetoColocable->CalcularEnergiaYActivar();
 
-				ObjetoColocable->FinishSpawning(FTransform(FRotator::ZeroRotator, FVector(CoordenadasCasilla.X, CoordenadasCasilla.Y, 100)));
+				
 			}
 		}
 
@@ -317,10 +318,8 @@ void APersonaje::OnHandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 		}
 
 		NuevoLoot->Activar(false);
-		//MEJORAR ESTO?
-		UEnemigoManager* EnemigoManager = GetWorld()->GetSubsystem<UEnemigoManager>();
-		EnemigoManager->SetOneLootDisponible(NuevoLoot);
-
+		MundoManager->GetOleadasManager()->GetEnemigoManager()->SetOneLootDisponible(NuevoLoot);
+	
 	}
 }
 
@@ -393,23 +392,6 @@ void APersonaje::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 		if (PersonajeInput->DAIADebugOleada) {
 			EIC->BindAction(PersonajeInput->DAIADebugOleada, ETriggerEvent::Triggered, this, &APersonaje::DebugOleada);
 		}
-
-		
-		/*if (PersonajeInput->DAIAColocar) {
-		EIC->BindAction(PersonajeInput->DAIAColocar, ETriggerEvent::Triggered, this,
-				UEnhancedInputComponent::FEnhancedInputHandlerValueSignature::CreateLambda([this](const FInputActionValue& Value)
-					{
-						Colocar(ETiposColocables::Torreta);
-					}));
-		
-		}*/
-
-	/*	if (PersonajeInput->DAIAColocarUNO) {
-			EIC->BindAction(PersonajeInput->DAIAColocarUNO, ETriggerEvent::Triggered, this, [this](const FInputActionInstance& Instance) {
-				Colocar( ETiposColocables::Generador);
-				});
-		}
-		*/
 		
 	}
 

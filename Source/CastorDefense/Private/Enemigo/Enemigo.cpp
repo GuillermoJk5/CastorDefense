@@ -23,7 +23,7 @@ AEnemigo::AEnemigo()
 void AEnemigo::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	EnemigoManager = GetWorld()->GetSubsystem<UEnemigoManager>();
 }
 
 // Called every frame
@@ -149,8 +149,6 @@ void AEnemigo::RecibirHerida(float Herida)
 	Vida = Vida - Herida;
 	if (Vida <= 0) {
 
-		//Mejorar Esto
-		UEnemigoManager* EnemigoManager = GetWorld()->GetSubsystem<UEnemigoManager>();
 		ALoot* NLoot = EnemigoManager->GetOneLootDisponible();
 
 		for (ETipoDeLoot item : this->TipoLoot) {

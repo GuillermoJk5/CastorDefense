@@ -110,7 +110,6 @@ void ATorreta::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* 
 				);
 			}
 
-			
 		}
 	}
 }
@@ -170,14 +169,14 @@ void ATorreta::Disparar()
 void ATorreta::DesActivar()
 {
 	Super::DesActivar();
-	//FALTA
-	//Agregar Cambio de Mesh para desactivar
+
 	UStaticMeshComponent* Mesh = this->FindComponentByClass<UStaticMeshComponent>();
 
 	if (Mesh)
 	{
 		// Cambiar el material del índice 0
 		Mesh->SetMaterial(0, Materiales[0]);
+		Cast<UStaticMeshComponent>(Mesh->GetChildComponent(0))->SetMaterial(0,Materiales[0]);
 	}
 }
 
@@ -190,8 +189,6 @@ void ATorreta::BeginPlay()
 
 	AreaDeteccion->OnComponentBeginOverlap.AddDynamic(this, &ATorreta::OnOverlapBegin);
 	AreaDeteccion->OnComponentEndOverlap.AddDynamic(this, &ATorreta::OnOverlapEnd);
-
-	this->Activada=true;
 
 }
 

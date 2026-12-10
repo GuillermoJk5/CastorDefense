@@ -8,6 +8,7 @@
 #include "GameFramework/Character.h"
 #include "Enemigo.generated.h"
 
+class UEnemigoManager;
 class ALoot;
 
 UCLASS()
@@ -96,6 +97,9 @@ private:
 
 	UPROPERTY()
 	float Danyo;
+
+	UPROPERTY()
+	UEnemigoManager* EnemigoManager;
 
 
 
