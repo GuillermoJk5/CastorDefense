@@ -38,6 +38,18 @@ public:
 	UFUNCTION(Category = "Setter")
 	void SetEnemigosGestionables(TArray<AEnemigo*> InEnemigosGestionables);
 
+	UFUNCTION(Category = "Getter")
+	TArray<ALoot*> GetLootDisponible();
+
+	UFUNCTION(Category = "Getter")
+	ALoot* GetOneLootDisponible();
+
+	UFUNCTION(Category = "Getter")
+	void SetOneLootDisponible(ALoot* Loot);
+
+	UFUNCTION(Category = "Setter")
+	void SetLootDisponible(TArray<ALoot*> InLootDisponible);
+
 	UFUNCTION(Category = "EventGraph")
 	bool ActivarEnemigo(AZona* Zona, FDatosCasillas CasillaSpawn);
 
@@ -54,6 +66,9 @@ public:
 	TArray<AEnemigo*> GenerarEnemigosInicioPartida();
 
 	UFUNCTION()
+	void GenerarLootInicioPartida();
+
+	UFUNCTION()
 	void DesActivarEnemigo(AEnemigo* Enemigo, bool Activar);
 
 	UFUNCTION()
@@ -66,6 +81,10 @@ private:
 
 	UPROPERTY()
 	TArray<AEnemigo*> EnemigosGestionables;
+
+protected:
+	UPROPERTY()
+	TArray<ALoot*> LootDisponible;
 
 
 };

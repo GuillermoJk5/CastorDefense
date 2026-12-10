@@ -17,16 +17,19 @@ public:
 	ALoot();
 
 	UFUNCTION(Category = "Getter")
-	ETipoDeLoot GetTipoDeLoot();
+	bool GetActivo();
 
 	UFUNCTION(Category = "Setter")
-	void SetTipoDeLoot(ETipoDeLoot InTipoDeLoot);
+	void SetActivo(bool InActivo);
 
-	UFUNCTION(Category = "Getter")
-	uint8 GetCantidad();
+	UFUNCTION()
+	TMap<ETipoDeLoot, uint8> GetDatosDelLoot();
 
-	UFUNCTION(Category = "Setter")
-	void SetCantidad(uint8 InCantidad);
+	UFUNCTION()
+	void SetDatosDelLoot(ETipoDeLoot Tipo, uint8 Cant);
+
+	UFUNCTION()
+	void Activar(bool si);
 
 protected:
 	// Called when the game starts or when spawned
@@ -37,10 +40,10 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 private:
+	
+	UPROPERTY()
+	TMap<ETipoDeLoot,uint8> DatosDelLoot;
 
 	UPROPERTY()
-	ETipoDeLoot TipoLoot;
-
-	UPROPERTY()
-	uint8 Cantidad;
+	bool Activo;
 };

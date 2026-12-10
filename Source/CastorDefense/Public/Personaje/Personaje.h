@@ -3,6 +3,7 @@
 #pragma once
 #include "Managers/HUDController.h"
 #include "TiposDeDatosComunes/Enum/TiposColocables.h"
+#include "TiposDeDatosComunes/Enum/TipoDeLoot.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "InputActionValue.h"
@@ -17,6 +18,7 @@ class ACajaMunicion;
 struct FInputActionValue;
 struct FInputActionInstance;
 class AHUDController;
+class ALoot;
 
 UCLASS()
 class CASTORDEFENSE_API APersonaje : public ACharacter
@@ -101,4 +103,7 @@ private:
 
 	UPROPERTY()
 	AHUDController* HUDController;
+
+	UPROPERTY()
+	TMap<ETipoDeLoot, int> InventarioLoot;
 };

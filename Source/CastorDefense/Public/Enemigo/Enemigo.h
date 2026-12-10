@@ -8,6 +8,7 @@
 #include "GameFramework/Character.h"
 #include "Enemigo.generated.h"
 
+class ALoot;
 
 UCLASS()
 class CASTORDEFENSE_API AEnemigo : public ACharacter
@@ -91,7 +92,7 @@ private:
 	TArray<FDatosCasillas> Ruta;
 
 	UPROPERTY()
-	TArray<ETipoDeLoot> Loot;
+	TArray<ETipoDeLoot> TipoLoot;
 
 	UPROPERTY()
 	float Danyo;

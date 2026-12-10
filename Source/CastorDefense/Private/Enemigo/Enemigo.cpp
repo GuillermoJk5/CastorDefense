@@ -92,12 +92,12 @@ void AEnemigo::SetRuta(TArray<FDatosCasillas> InRuta)
 
 void AEnemigo::SetLoot(TArray<ETipoDeLoot> InLoot)
 {
-	this->Loot = InLoot;
+	this->TipoLoot = InLoot;
 }
 
 TArray<ETipoDeLoot> AEnemigo::GetLoot()
 {
-	return this->Loot;
+	return this->TipoLoot;
 }
 
 FVector AEnemigo :: PredecirMovimiento(float TiempoOdjetivo){
@@ -148,24 +148,20 @@ void AEnemigo::RecibirHerida(float Herida)
 {
 	Vida = Vida - Herida;
 	if (Vida <= 0) {
-	
-		//SPAWN LOOT
-			for(ETipoDeLoot item : this->Loot){
-		
-			ALoot* NLoot = GetWorld()->SpawnActorDeferred<ALoot>(
-				ALoot::StaticClass(),
-				FTransform(),
-				nullptr,
-				nullptr,
-				ESpawnActorCollisionHandlingMethod::AlwaysSpawn
-			);
-			if (NLoot) {
-				NLoot->SetTipoDeLoot(item);
-				NLoot->FinishSpawning(FTransform(FRotator::ZeroRotator, this->GetActorLocation()));
-			}
+
+		//Mejorar Esto
+		UEnemigoManager* EnemigoManager = GetWorld()->GetSubsystem<UEnemigoManager>();
+		ALoot* NLoot = EnemigoManager->GetOneLootDisponible();
+
+		for (ETipoDeLoot item : this->TipoLoot) {
+			NLoot->SetDatosDelLoot(item, 1);
+			
 		}
 
-		Destruir();
+		NLoot->SetActorLocation(this->GetActorLocation());
+		NLoot->Activar(true);
+
+		this->Destruir();
 		
 	}
 }

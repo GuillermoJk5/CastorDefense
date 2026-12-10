@@ -9,6 +9,7 @@
 #include "Mapa/Zonas/Zona.h"
 #include "Enemigo/AIEnemigoController.h"
 #include "ClaseDeUtilidades.h"
+#include "Enemigo/Loot/Loot.h"
  
 #include "TiposDeDatosComunes/Enum/ETipoCasillaMapa.h"
 #include "TiposDeDatosComunes/Struct/FMovimientoEnemigo.h"
@@ -33,6 +34,7 @@ void UEnemigoManager::OnWorldBeginPlay(UWorld& InWorld)
 	MundoManager = InWorld.GetSubsystem<UMundoManager>();
 
 	EnemigosGestionables = GenerarEnemigosInicioPartida();
+	GenerarLootInicioPartida();
 }
 
 UMundoManager* UEnemigoManager::GetMundoManager()
@@ -54,6 +56,26 @@ TArray<AEnemigo*> UEnemigoManager::GetEnemigosGestionables()
 void UEnemigoManager::SetEnemigosGestionables(TArray<AEnemigo*> InEnemigosGestionables)
 {
 	this->EnemigosGestionables = InEnemigosGestionables;
+}
+
+TArray<ALoot*> UEnemigoManager::GetLootDisponible()
+{
+	return this->LootDisponible;
+}
+
+ALoot* UEnemigoManager::GetOneLootDisponible()
+{
+	return LootDisponible.Pop();
+}
+
+void UEnemigoManager::SetOneLootDisponible(ALoot* Loot)
+{
+	LootDisponible.Add(Loot);
+}
+
+void UEnemigoManager::SetLootDisponible(TArray<ALoot*> InLootDisponible)
+{
+	LootDisponible = InLootDisponible;
 }
 
 bool UEnemigoManager::ActivarEnemigo(AZona* Zona, FDatosCasillas CasillaSpawn)
@@ -370,6 +392,24 @@ TArray<AEnemigo*> UEnemigoManager::GenerarEnemigosInicioPartida()
 
 }
 
+void UEnemigoManager::GenerarLootInicioPartida()
+{
+	//FALTA ,ESTO LO HACE 2 VECES UNA POr MenuInicial y la otra en el mundo habria q cambiarlo
+	TArray<TSubclassOf<AActor>> Clases = UClaseDeUtilidades::ObtenerTodasLasClasesHijas(ALoot::StaticClass());
+	
+	for (int i = 0 ;i < 20;i++) {
+
+	ALoot* NLoot = GetWorld()->SpawnActor<ALoot>(
+		Clases[0],
+		FVector(0,0,0),
+		FRotator::ZeroRotator
+	);
+	
+	LootDisponible.Add(NLoot);
+	
+	}
+}
+
 void UEnemigoManager::DesActivarEnemigo(AEnemigo* Enemigo, bool Activar)
 {
 	UClaseDeUtilidades::ActivarDesactivarActor(Enemigo, Activar);
@@ -407,6 +447,7 @@ void UEnemigoManager::PosicionarEnemigo(TArray<FDatosCasillas> Ruta, FDatosCasil
 
 	Enemigo->SetActorLocation(FVector(Posicion.Y,Posicion.X,200));
 	Enemigo->SetRuta(Ruta);
+	Enemigo->SetLoot({ ETipoDeLoot::Dientes });
 	Enemigo->SetVida(Enemigo->GetVidaMax());
 	DesActivarEnemigo(Enemigo,true);
 }

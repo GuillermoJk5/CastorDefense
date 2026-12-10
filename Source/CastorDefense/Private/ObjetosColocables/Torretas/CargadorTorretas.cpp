@@ -75,6 +75,15 @@ void UCargadorTorretas::Disparo()
 			Torreta->ObjetivoSaldraDeArea();
 		}
 	}
+	else{
+	//Agregar logica si no tiene balas
+		UStaticMeshComponent* Mesh = this->GetOwner()->FindComponentByClass<UStaticMeshComponent>();
+
+		if (Mesh)
+		{
+			Mesh->SetMaterial(0, Cast<ATorreta>(GetOwner())->Materiales[2]);
+		}
+	}
 }
 
 bool UCargadorTorretas::DisparoUtil()

@@ -80,6 +80,9 @@ public:
 
 	virtual void DesActivar() override;
 
+	UPROPERTY(EditAnywhere, Category = "Materiales")
+	TArray<UMaterialInterface*> Materiales;
+
 protected:
 
 	// Called when the game starts or when spawned

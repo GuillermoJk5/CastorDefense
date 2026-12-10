@@ -29,6 +29,7 @@
 #include "Engine/World.h"
 #include "CollisionQueryParams.h"
 #include "DrawDebugHelpers.h"
+#include <Managers/EnemigoManager.h>
 
 
 UMundoManager* APersonaje::GetMundoManager()
@@ -304,8 +305,21 @@ void APersonaje::OnHandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 	}
 	else if (ALoot* NuevoLoot = Cast<ALoot>(OtherActor)) {
 
-		//FALTAA
-		//AGREGAR LOGICA DE INVENTARIO DE LOOT
+		 
+		TArray<ETipoDeLoot> ArrayTipo;
+		NuevoLoot->GetDatosDelLoot().GetKeys(ArrayTipo);
+
+		//Actualizamos la cantidad segun el tipo
+		for (ETipoDeLoot TipoLoot : ArrayTipo) {
+
+			//El Loot nuevo = Loot Viejo + LootEntrante;
+			InventarioLoot.Add(TipoLoot, InventarioLoot.FindRef(TipoLoot) + NuevoLoot->GetDatosDelLoot().FindRef(TipoLoot));
+		}
+
+		NuevoLoot->Activar(false);
+		//MEJORAR ESTO?
+		UEnemigoManager* EnemigoManager = GetWorld()->GetSubsystem<UEnemigoManager>();
+		EnemigoManager->SetOneLootDisponible(NuevoLoot);
 
 	}
 }

@@ -70,7 +70,7 @@ public:
 private:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Categoria", meta = (AllowPrivateAccess = "true"))
-	int CapacidadMax = 10;
+	int CapacidadMax = 20;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Categoria", meta = (AllowPrivateAccess = "true"))
 	int Municion = 20;
