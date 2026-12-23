@@ -54,6 +54,7 @@ public:
 	void ColocarGenerador();
 	void Interactuar(const FInputActionValue& Value);
 	void Movimiento(const FInputActionValue& Value);
+	void AbrirInventario(const FInputActionValue& Value);
 	void OnRecargarTriggered(const FInputActionInstance& Instance);
 	void OnRecargarCanceled();
 	void OnRecargarCompleted();

@@ -6,6 +6,7 @@
 #include "Interfaces/UW_Base.h"
 #include "Interfaces/UW_InterfazUsuario.h"
 #include <Interfaces/UW_Generador.h>
+#include <Interfaces/UW_Inventario.h>
 
 // Sets default values
 AHUDController::AHUDController()
@@ -22,14 +23,14 @@ void AHUDController::BeginPlay()
 
 	if (UUW_Base* Widget= GenerateWidget(FName("Interfaz"))) {
 
-		SetVisibleWidget(true, Widget);
+		AlternarWidget(Widget);
 	}
 
 }
 
+//Metodos
 UUW_Base* AHUDController::GenerateWidget(FName WidgetName)
 {
-
 	//Comprobar que no existe ya
 	if (UUW_Base* ExistingWidget = GetWidget(WidgetName))
 	{
@@ -38,7 +39,6 @@ UUW_Base* AHUDController::GenerateWidget(FName WidgetName)
 
 	// Buscar la clase registrada
 	const TSubclassOf<UUW_Base>* FoundClass = WidgetClasses.Find(WidgetName);
-
 	
 	if (!FoundClass || !*FoundClass)
 	{
@@ -46,10 +46,8 @@ UUW_Base* AHUDController::GenerateWidget(FName WidgetName)
 		return nullptr;
 	}
 
-
 	// Crear instancia
 	UUW_Base* NewWidget = CreateWidget<UUW_Base>(GetOwningPlayerController(),*FoundClass);
-
 
 	if (!NewWidget)
 	{
@@ -61,26 +59,6 @@ UUW_Base* AHUDController::GenerateWidget(FName WidgetName)
 	WidgetInstances.Add(WidgetName, NewWidget);
 
 	return NewWidget;
-}
-
-void AHUDController::SetVisibleWidget(bool Visible, UUW_Base* Widget)
-{
-	if (Visible) {
-
-		if (!Widget->IsInViewport())
-		{
-			Widget->AddToViewport();
-		}
-
-		Widget->SetVisibility(ESlateVisibility::Visible);
-		Widget->OnWidgetShown();
-	}
-	else {
-
-		Widget->SetVisibility(ESlateVisibility::Collapsed);
-
-	}
-
 }
 
 UUW_Base* AHUDController::GetWidget(FName WidgetName)
@@ -95,14 +73,31 @@ UUW_Base* AHUDController::GetWidget(FName WidgetName)
 	return nullptr;
 }
 
-void AHUDController::RemoveWidget(FName WidgetName)
+void AHUDController::AlternarWidget(UUW_Base* Widget)
 {
-
-	if (UUW_Base* Widget = GetWidget(WidgetName))
+	if (!Widget->IsInViewport())
 	{
-		Widget->RemoveFromParent();
-		WidgetInstances.Remove(WidgetName);
+		Widget->AddToViewport();
+		Widget->SetVisibility(ESlateVisibility::Visible);
+		Widget->OnWidgetShown();
 	}
+	else {
+
+		Widget->SetVisibility(ESlateVisibility::Collapsed);
+		Widget->RemoveFromParent();
+	}
+}
+
+void AHUDController::BorrarInstancia(UUW_Base* Widget)
+{
+	for (auto It = WidgetInstances.CreateIterator(); It; ++It)
+		{
+			if (It.Value() == Widget)
+			{
+					It.RemoveCurrent();
+					break;
+			}
+		}
 }
 
 
@@ -116,11 +111,11 @@ void AHUDController::ActualizarEnergia(float Energia, float EnergiaMax)
 	
 }
 
-void AHUDController::ActualizarInventario(TArray<ACajaMunicion*> Cinturon)
+void AHUDController::ActualizarCinturon(TArray<ACajaMunicion*> Cinturon)
 {
 	if (UUW_InterfazUsuario* Interfaz = Cast<UUW_InterfazUsuario>(GetWidget("Interfaz"))) {
 
-		Interfaz->ActualizarInventario(Cinturon);
+		Interfaz->ActualizarCinturon(Cinturon);
 	}
 
 }
@@ -130,9 +125,16 @@ void AHUDController::ActualizarInventario(TArray<ACajaMunicion*> Cinturon)
 void AHUDController::AbrirMenuGenerador(AGenerador* GeneradorObjetivo)
 {
 	UUW_Generador* Menu = Cast<UUW_Generador>(GenerateWidget("Generador"));
-
 	Menu->AsignarGenerador(GeneradorObjetivo);
-	SetVisibleWidget(true, Menu);
+	AlternarWidget(Menu);
+}
+
+//INVENTARIO
+void AHUDController::AbrirMenuInventario(TMap<ETipoDeLoot, int> InventarioLoot)
+{
+	UUW_Inventario* Menu = Cast<UUW_Inventario>(GenerateWidget("Inventario"));
+	AlternarWidget(Menu);
+	Menu->MostrarInventario(InventarioLoot);
 }
 
 

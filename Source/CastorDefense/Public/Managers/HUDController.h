@@ -37,22 +37,25 @@ public:
 	UUW_Base* GenerateWidget(FName WidgetName);
 
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
-	void SetVisibleWidget(bool Visible, UUW_Base* Widget);
-
-	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	UUW_Base* GetWidget(FName WidgetName);
+	
+	UFUNCTION()
+	void AlternarWidget(UUW_Base* Widget);
 
-	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
-	void RemoveWidget(FName WidgetName);
+	UFUNCTION()
+	void BorrarInstancia(UUW_Base* Widget);
 
 	//Interfaz
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
 	void ActualizarEnergia(float Energia, float EnergiaMax);
 
 	UFUNCTION(BlueprintCallable, Category = "Widget Manager")
-	void ActualizarInventario(TArray<ACajaMunicion*> Cinturon);
+	void ActualizarCinturon(TArray<ACajaMunicion*> Cinturon);
 
 	//Generador
 	UFUNCTION()
 	void AbrirMenuGenerador(AGenerador* GeneradorObjetivo);
+
+	UFUNCTION()
+	void AbrirMenuInventario(TMap<ETipoDeLoot, int> InventarioLoot);
 };

@@ -24,8 +24,5 @@ void UUW_Inventario::MostrarInventario(TMap<ETipoDeLoot, int> Inventario)
 	TileView->AddItem(SlotItem);
 
 	}
-		
-	
-
 	
 }

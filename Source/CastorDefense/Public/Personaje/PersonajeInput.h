@@ -39,4 +39,7 @@ class CASTORDEFENSE_API UPersonajeInput : public UDataAsset
 
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 		UInputAction* DAIADebugOleada;
+
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+		UInputAction* DAIAInventario;
 };

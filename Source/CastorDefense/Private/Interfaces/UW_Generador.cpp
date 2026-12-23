@@ -42,7 +42,8 @@ void UUW_Generador::OnBT_MEnergiaClicked()
 void UUW_Generador::OnBT_SalirClicked()
 {
     LimpiarGenerador();
-    HUD->SetVisibleWidget(false, this);
+    HUD->BorrarInstancia(this);
+    HUD->AlternarWidget(this);
 }
 
 void UUW_Generador::AsignarGenerador(AGenerador* Generador)

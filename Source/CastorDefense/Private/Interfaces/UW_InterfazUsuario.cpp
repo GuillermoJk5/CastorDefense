@@ -3,33 +3,39 @@
 
 #include "Interfaces/UW_InterfazUsuario.h"
 #include "Municion/CajaMunicion.h"
+#include "Components/Image.h"
 
 void UUW_InterfazUsuario::ActualizarEnergia(float Energia, float EnergiaMax)
 {
-	ActualizarBarraDeEnergia(Energia / EnergiaMax);
+	PB_Energia->SetPercent(Energia / EnergiaMax);
 }
 
-void UUW_InterfazUsuario::ActualizarInventario(TArray<ACajaMunicion*> Cinturon)
+void UUW_InterfazUsuario::ActualizarCinturon(TArray<ACajaMunicion*> Cinturon)
 {
 	for (int i = 0; i < Cinturon.Num(); i++) {
+
 		ACajaMunicion* Caja = Cinturon[i];
+
 		if (Caja) {
 
-			ActualizarBarraDeInventario(true, i, Caja->GetIcono());
-
+			HuecosCinturon[i]->SetBrushFromTexture(Caja->GetIcono());
+			HuecosCinturon[i]->SetVisibility(ESlateVisibility::Visible);
+			
 		}
-		else {
+		else{
 
-			ActualizarBarraDeInventario(false, i, nullptr);
+			HuecosCinturon[i]->SetVisibility(ESlateVisibility::Hidden);
 
 		}
 	}
 }
 
-void UUW_InterfazUsuario::OnWidgetShown_Implementation()
+void UUW_InterfazUsuario::OnWidgetShown()
 {
-	Super::OnWidgetShown_Implementation();
+	Super::OnWidgetShown();
 
+	HuecosCinturon = {Cinturon1,Cinturon2,Cinturon3,Cinturon4};
 	ActualizarEnergia(10,10);
-	ActualizarInventario(TArray<ACajaMunicion*>());
+	ActualizarCinturon(TArray<ACajaMunicion*>());
+	
 }

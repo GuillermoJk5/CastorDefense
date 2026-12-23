@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "UW_Base.h"
+#include "Components/ProgressBar.h"
 #include "UW_InterfazUsuario.generated.h"
 
 class ACajaMunicion;
@@ -22,14 +23,28 @@ public:
 	UFUNCTION()
 	void ActualizarEnergia(float Energia, float EnergiaMax);
 
-	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
-	void ActualizarBarraDeEnergia(float EnergiaActualizada);
-
 	UFUNCTION()
-	void ActualizarInventario(TArray<ACajaMunicion*> Cinturon);
+	void ActualizarCinturon(TArray<ACajaMunicion*> Cinturon);
 
-	UFUNCTION(BlueprintImplementableEvent, Category = "HUD")
-	void ActualizarBarraDeInventario(bool Validdo, int Index, UTexture2D* Icono);
+	virtual void OnWidgetShown() override;
 
-	virtual void OnWidgetShown_Implementation() override;
+protected:
+
+	UPROPERTY(meta = (BindWidget))
+	UProgressBar* PB_Energia;
+
+	UPROPERTY(meta = (BindWidget))
+	UImage* Cinturon1;
+
+	UPROPERTY(meta = (BindWidget))
+	UImage* Cinturon2;
+
+	UPROPERTY(meta = (BindWidget))
+	UImage* Cinturon3;
+
+	UPROPERTY(meta = (BindWidget))
+	UImage* Cinturon4;
+
+	UPROPERTY()
+	TArray<UImage*> HuecosCinturon;
 };

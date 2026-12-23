@@ -30,6 +30,7 @@
 #include "CollisionQueryParams.h"
 #include "DrawDebugHelpers.h"
 #include <Managers/EnemigoManager.h>
+#include <Interfaces/UW_Inventario.h>
 
 
 UMundoManager* APersonaje::GetMundoManager()
@@ -172,6 +173,11 @@ void APersonaje::Movimiento(const FInputActionValue& Value)
 	AddMovementInput(FVector(VectorMovimiento.Y, VectorMovimiento.X, 0.f).GetSafeNormal(), 1.f);
 }
 
+void APersonaje::AbrirInventario(const FInputActionValue& Value) {
+
+	HUDController->AbrirMenuInventario(InventarioLoot);
+}
+
 void APersonaje::OnRecargarTriggered(const FInputActionInstance& Instance)
 {
 	UWorld* World = GetWorld();
@@ -217,7 +223,7 @@ void APersonaje::OnRecargarTriggered(const FInputActionInstance& Instance)
 			{	
 				if (Instance.GetTriggeredTime() > Timer) {
 					Torreta->Recargar(InventarioCinturon);
-					HUDController->ActualizarInventario(InventarioCinturon);
+					HUDController->ActualizarCinturon(InventarioCinturon);
 					Timer = Instance.GetTriggeredTime() + 2.f;
 				}
 			}
@@ -255,7 +261,7 @@ APersonaje::APersonaje()
 	GetCapsuleComponent()->OnComponentBeginOverlap.AddDynamic(this, &APersonaje::OnHandleOverlap);
 
 	//Seteamos Variables
-	InventarioCinturon.SetNum(3);
+	InventarioCinturon.SetNum(4);
 
 }
 
@@ -267,7 +273,7 @@ void APersonaje::ConsumirMunicion(ACajaMunicion* CajaMunicion)
 
 	InventarioCinturon[InventarioCinturon.Find(CajaMunicion)] = nullptr;
 		
-	HUDController->ActualizarInventario(InventarioCinturon);
+	HUDController->ActualizarCinturon(InventarioCinturon);
 
 
 }
@@ -284,24 +290,27 @@ void APersonaje::OnHandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 
 	if (ACajaMunicion* CajaMuni = Cast<ACajaMunicion>(OtherActor)) {
 
-			int index = 0;
-			for (ACajaMunicion* item : InventarioCinturon) {
+		int index = 0;
+			
+		for (ACajaMunicion* item : InventarioCinturon) {
 
-				if (!item) {
+			if (!item) {
 
-				InventarioCinturon.Insert(CajaMuni, index);
+				InventarioCinturon[index]=CajaMuni;
 				break;
-				}
-
-				index++;	
 			}
-		
 
-		//INTERFAZ ACTUALIZAR INVENTARIO
-		HUDController->ActualizarInventario(InventarioCinturon);
+			index++;	
+		}
 
-		UClaseDeUtilidades::ActivarDesactivarActor(CajaMuni, false);
-		CajaMuni->SetActorLocation(FVector(0, 0, -1000));
+		if (index <= InventarioCinturon.Num()) {
+				
+			//INTERFAZ ACTUALIZAR INVENTARIO
+			HUDController->ActualizarCinturon(InventarioCinturon);
+
+			UClaseDeUtilidades::ActivarDesactivarActor(CajaMuni, false);
+			CajaMuni->SetActorLocation(FVector(0, 0, -1000));
+		}
 
 	}
 	else if (ALoot* NuevoLoot = Cast<ALoot>(OtherActor)) {
@@ -381,6 +390,10 @@ void APersonaje::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 		
 		if (PersonajeInput->DAIAMovimiento) {
 			EIC->BindAction(PersonajeInput->DAIAMovimiento, ETriggerEvent::Triggered, this, &APersonaje::Movimiento);
+		}
+
+		if (PersonajeInput->DAIAInventario) {
+			EIC->BindAction(PersonajeInput->DAIAInventario, ETriggerEvent::Triggered, this, &APersonaje::AbrirInventario);
 		}
 
 		if (PersonajeInput->DAIARecargar) {

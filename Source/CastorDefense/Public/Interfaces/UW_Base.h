@@ -17,8 +17,11 @@ class CASTORDEFENSE_API UUW_Base : public UUserWidget
 	
 public:
 
-	UFUNCTION(BlueprintNativeEvent, Category = "Widget")
-	void OnWidgetShown();
+	//UFUNCTION(BlueprintNativeEvent, Category = "Widget")
+	//void OnWidgetShown();
+
+	UFUNCTION()
+	virtual void OnWidgetShown();
 
 //	UFUNCTION(BlueprintNativeEvent, Category = "Widget")
 //	void OnWidgetHidden();
