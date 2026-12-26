@@ -78,7 +78,7 @@ public:
 	UFUNCTION()
 	void Disparar();
 
-	virtual void DesActivar() override;
+	virtual void DesActivar(bool Activar) override;
 
 	UPROPERTY(EditAnywhere, Category = "Materiales")
 	TArray<UMaterialInterface*> Materiales;

@@ -166,13 +166,13 @@ void ATorreta::Disparar()
 	AC_CargadorTorreta->Disparo();
 }
 
-void ATorreta::DesActivar()
+void ATorreta::DesActivar(bool Activar)
 {
-	Super::DesActivar();
+	Super::DesActivar(Activar);
 
 	UStaticMeshComponent* Mesh = this->FindComponentByClass<UStaticMeshComponent>();
 
-	if (Mesh)
+	if (Mesh && !Activar)
 	{
 		// Cambiar el material del índice 0
 		Mesh->SetMaterial(0, Materiales[0]);

@@ -83,16 +83,13 @@ void AObjetoColocable::SetCasillaValida(ETipoCasilla InCasillaValida)
 	this->CasillaValida = InCasillaValida;
 }
 
-void AObjetoColocable::DesActivar()
+void AObjetoColocable::DesActivar(bool Activar)
 {
-	Activada = !Activada;
+	Activada = Activar;
 }
 
 void AObjetoColocable::CalcularEnergiaYActivar()
 {
-	if (!Nucleo->ActualizarEnergia(CosteDeEnergia * -1)) {
-
-		DesActivar();
-	}
+	DesActivar(Nucleo->ActualizarEnergia(CosteDeEnergia * -1));
 }
 

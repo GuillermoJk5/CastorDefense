@@ -73,7 +73,7 @@ public:
 
 	//Valorar
 	UFUNCTION()
-	virtual void DesActivar();
+	virtual void DesActivar(bool Activar);
 
 	UFUNCTION()
 	void CalcularEnergiaYActivar();
