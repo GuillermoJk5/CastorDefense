@@ -167,7 +167,9 @@ void AEnemigo::RecibirHerida(float Herida)
 
 void AEnemigo::Destruir()
 {
-	UClaseDeUtilidades::ActivarDesactivarActor(this, false);
+	EnemigoManager->DesActivarEnemigo(this, false);
+	//VALORAR si desde ClaseUtilidades o EnemigoManager:
+	//UClaseDeUtilidades::ActivarDesactivarActor(this, false);
 
 	this->SetActorLocation(
 		FVector(0, 0, -1000),
@@ -175,5 +177,6 @@ void AEnemigo::Destruir()
 		nullptr,
 		ETeleportType::TeleportPhysics
 	);
+	EnemigoManager->DetectarFinOleada();
 }
 

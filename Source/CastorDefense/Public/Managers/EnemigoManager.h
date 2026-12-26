@@ -74,6 +74,9 @@ public:
 	UFUNCTION()
 	void PosicionarEnemigo(TArray<FDatosCasillas> Ruta, FDatosCasillas DatosCasilla, AZona* Zona);
 
+	UFUNCTION()
+	bool DetectarFinOleada();
+
 private:
 
 	UPROPERTY()

@@ -20,6 +20,7 @@
 #include "limits"
 #include "Kismet/GameplayStatics.h"
 #include "Math/NumericLimits.h"
+#include "Algo/AllOf.h"
 #include "Engine/Engine.h"
 
 bool UEnemigoManager::DoesSupportWorldType(const EWorldType::Type WorldType) const
@@ -450,4 +451,12 @@ void UEnemigoManager::PosicionarEnemigo(TArray<FDatosCasillas> Ruta, FDatosCasil
 	Enemigo->SetLoot({ ETipoDeLoot::Dientes });
 	Enemigo->SetVida(Enemigo->GetVidaMax());
 	DesActivarEnemigo(Enemigo,true);
+}
+
+bool UEnemigoManager::DetectarFinOleada()
+{
+	//Devuelve false cuando encuentra el primer elemento que no cumple la condición
+	return Algo::AllOf(EnemigosGestionables, [](AEnemigo* Enemigo) {
+		return !Enemigo->GetMesh()->IsActive();
+	});
 }

@@ -53,6 +53,13 @@ void UOleadasManager::SetCantidadSpawns(uint8 InCantidadSpawns) {
 	this->CantidadSpawns = InCantidadSpawns;
 }
 
+FTimerHandle UOleadasManager::GetTimerHandleGeneradorDeEnemigos()
+{
+	return this->TimerHandle_GeneradorDeEnemigos;
+}
+
+
+
 void UOleadasManager::GenerarOleada(){
 
 }
@@ -63,6 +70,7 @@ void UOleadasManager::JGO(){
 	TArray<AZona*> ZonasConSpawns;
 	EncontrarSpawns(PosicionesSpawns, ZonasConSpawns);
 	GetWorld()->GetTimerManager().SetTimer(TimerHandle_GeneradorDeEnemigos, [this, PosicionesSpawns, ZonasConSpawns]() {GenerarEnemigosMientrasHayaSaldo(PosicionesSpawns, ZonasConSpawns); }, 3.f, true);
+	
 	//GenerarEnemigosMientrasHayaSaldo(PosicionesSpawns, ZonasConSpawns);
 }
 

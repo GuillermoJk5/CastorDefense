@@ -47,6 +47,10 @@ public:
 	UFUNCTION(Category = "Setter")
 	void SetCantidadSpawns(uint8 InCantidadSpawns);
 
+	UFUNCTION(Category = "Getter")
+	FTimerHandle GetTimerHandleGeneradorDeEnemigos();
+
+
 	UFUNCTION()
 	void GenerarOleada();
 
