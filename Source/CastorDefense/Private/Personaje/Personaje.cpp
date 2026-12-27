@@ -152,17 +152,17 @@ void APersonaje::Interactuar(const FInputActionValue& Value)
 			}
 			else if (APuente* Puente = Cast<APuente>(ActorGolpeado))
 			{
-				FTimerHandle TiempoDeEspera;
+				
 				if (
 					!Puente->GetBajado() 
 					&& !(
 						GetWorld()->GetTimerManager().IsTimerActive(MundoManager->GetOleadasManager()->GetTimerHandleGeneradorDeEnemigos()) 
-						|| GetWorld()->GetTimerManager().IsTimerActive(TiempoDeEspera)
+						|| GetWorld()->GetTimerManager().IsTimerActive(MundoManager->GetOleadasManager()->GetTimerHandleTiempoDePreparacion())
 					)&& MundoManager->GetOleadasManager()->GetEnemigoManager()->DetectarFinOleada())
 				{
 					MundoManager->GetZonaManager()->HabilitarZonas(Puente->GetConectadoCon());
 					
-					GetWorldTimerManager().SetTimer(TiempoDeEspera, [this]()
+					GetWorldTimerManager().SetTimer(MundoManager->GetOleadasManager()->GetTimerHandleTiempoDePreparacion(), [this]()
 					{
 						MundoManager->GetOleadasManager()->JGO();
 					}, 5.f, false);

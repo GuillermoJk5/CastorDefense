@@ -48,7 +48,10 @@ public:
 	void SetCantidadSpawns(uint8 InCantidadSpawns);
 
 	UFUNCTION(Category = "Getter")
-	FTimerHandle GetTimerHandleGeneradorDeEnemigos();
+	FTimerHandle& GetTimerHandleGeneradorDeEnemigos();
+
+	UFUNCTION(Category = "Getter")
+	FTimerHandle& GetTimerHandleTiempoDePreparacion();
 
 
 	UFUNCTION()
@@ -78,4 +81,6 @@ private:
 	uint8 CantidadSpawns;
 
 	FTimerHandle TimerHandle_GeneradorDeEnemigos;
+
+	FTimerHandle TimerHandle_TiempoDePreparacion;
 };

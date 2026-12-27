@@ -53,9 +53,14 @@ void UOleadasManager::SetCantidadSpawns(uint8 InCantidadSpawns) {
 	this->CantidadSpawns = InCantidadSpawns;
 }
 
-FTimerHandle UOleadasManager::GetTimerHandleGeneradorDeEnemigos()
+FTimerHandle& UOleadasManager::GetTimerHandleGeneradorDeEnemigos()
 {
 	return this->TimerHandle_GeneradorDeEnemigos;
+}
+
+FTimerHandle& UOleadasManager::GetTimerHandleTiempoDePreparacion()
+{
+	return this->TimerHandle_TiempoDePreparacion;
 }
 
 
