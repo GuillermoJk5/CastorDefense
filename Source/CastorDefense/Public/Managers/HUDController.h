@@ -8,6 +8,9 @@
 
 class UUW_Base;
 class AGenerador;
+class UUW_Inventario;
+class UUW_InterfazUsuario;
+class UUW_Generador;
 
 UCLASS()
 class CASTORDEFENSE_API AHUDController : public AHUD
@@ -29,6 +32,15 @@ protected:
 	//Instancias
 	UPROPERTY(Transient)
 	TMap<FName, UUW_Base*> WidgetInstances;
+
+	UPROPERTY()
+	UUW_Inventario* MenuInventario;
+
+	UPROPERTY()
+	UUW_InterfazUsuario* MenuInterfazUsuario;
+
+	UPROPERTY()
+	UUW_Generador* MenuGenerador;
 
 
 public:	  
@@ -58,4 +70,7 @@ public:
 
 	UFUNCTION()
 	void AbrirMenuInventario(TMap<ETipoDeLoot, int> InventarioLoot);
+
+	UFUNCTION()
+	void ActualizarMenuInventario(TMap<ETipoDeLoot, int> InventarioLoot);
 };

@@ -2,7 +2,6 @@
 
 #include "Interfaces/UW_SlotInventario.h"
 #include "Components/Image.h"
-#include "Engine/Texture2D.h"
 #include "Components/TextBlock.h"
 #include "Interfaces/InventarioSlotItem.h"
 

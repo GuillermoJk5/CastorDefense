@@ -331,6 +331,7 @@ void APersonaje::OnHandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 			//El Loot nuevo = Loot Viejo + LootEntrante;
 			InventarioLoot.Add(TipoLoot, InventarioLoot.FindRef(TipoLoot) + NuevoLoot->GetDatosDelLoot().FindRef(TipoLoot));
 		}
+		HUDController->ActualizarMenuInventario(InventarioLoot);
 
 		NuevoLoot->Activar(false);
 		MundoManager->GetOleadasManager()->GetEnemigoManager()->SetOneLootDisponible(NuevoLoot);

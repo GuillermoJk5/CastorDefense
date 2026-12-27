@@ -9,7 +9,6 @@
 
 class UImage;
 class UTextBlock;
-class UTexture2D;
 
 
 /**

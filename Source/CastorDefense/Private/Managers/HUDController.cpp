@@ -25,6 +25,11 @@ void AHUDController::BeginPlay()
 
 		AlternarWidget(Widget);
 	}
+	MenuInterfazUsuario = Cast<UUW_InterfazUsuario>(GenerateWidget("Interfaz"));
+
+	MenuInventario = Cast<UUW_Inventario>(GenerateWidget("Inventario"));
+
+	MenuGenerador = Cast<UUW_Generador>(GenerateWidget("Generador"));
 
 }
 
@@ -104,37 +109,32 @@ void AHUDController::BorrarInstancia(UUW_Base* Widget)
 //INTERFAZ
 void AHUDController::ActualizarEnergia(float Energia, float EnergiaMax)
 {
-	if (UUW_InterfazUsuario* Interfaz = Cast<UUW_InterfazUsuario>(GetWidget("Interfaz"))) {
-
-		Interfaz->ActualizarEnergia( Energia, EnergiaMax);
-	}
-	
+	MenuInterfazUsuario->ActualizarEnergia( Energia, EnergiaMax);
 }
 
 void AHUDController::ActualizarCinturon(TArray<ACajaMunicion*> Cinturon)
 {
-	if (UUW_InterfazUsuario* Interfaz = Cast<UUW_InterfazUsuario>(GetWidget("Interfaz"))) {
-
-		Interfaz->ActualizarCinturon(Cinturon);
-	}
-
+	MenuInterfazUsuario->ActualizarCinturon(Cinturon);
 }
 
 
 //GENERADOR
 void AHUDController::AbrirMenuGenerador(AGenerador* GeneradorObjetivo)
 {
-	UUW_Generador* Menu = Cast<UUW_Generador>(GenerateWidget("Generador"));
-	Menu->AsignarGenerador(GeneradorObjetivo);
-	AlternarWidget(Menu);
+	MenuGenerador->AsignarGenerador(GeneradorObjetivo);
+	AlternarWidget(MenuGenerador);
 }
 
 //INVENTARIO
 void AHUDController::AbrirMenuInventario(TMap<ETipoDeLoot, int> InventarioLoot)
 {
-	UUW_Inventario* Menu = Cast<UUW_Inventario>(GenerateWidget("Inventario"));
-	AlternarWidget(Menu);
-	Menu->MostrarInventario(InventarioLoot);
+	ActualizarMenuInventario(InventarioLoot);
+	AlternarWidget(MenuInventario);
+}
+
+void AHUDController::ActualizarMenuInventario(TMap<ETipoDeLoot, int> InventarioLoot)
+{
+	MenuInventario->MostrarInventario(InventarioLoot);
 }
 
 

@@ -17,12 +17,11 @@ void UUW_Inventario::MostrarInventario(TMap<ETipoDeLoot, int> Inventario)
 	for (ETipoDeLoot item : Loots)
 	{
 
-	// Introducimos toda la información en el objeto.
-	SlotItem->Inicializar(*InformacionDeLoot.Find(item), *Inventario.Find(item));
+		// Introducimos toda la información en el objeto.
+		SlotItem->Inicializar(*InformacionDeLoot.Find(item), *Inventario.Find(item));
 
-	// Lo añadimos al TileView.
-	TileView->AddItem(SlotItem);
-
+		// Lo añadimos al TileView.
+		TileView->AddItem(SlotItem);
 	}
 	
 }

@@ -14,17 +14,17 @@ void UUW_Generador::NativeConstruct()
 
     if (BT_MBalas)
     {
-        BT_MBalas->OnClicked.AddDynamic(this, &UUW_Generador::OnBT_MBalasClicked);
+        BT_MBalas->OnClicked.AddUniqueDynamic(this, &UUW_Generador::OnBT_MBalasClicked);
     }
 
     if (BT_MEnergia)
     {
-        BT_MEnergia->OnClicked.AddDynamic(this, &UUW_Generador::OnBT_MEnergiaClicked);
+        BT_MEnergia->OnClicked.AddUniqueDynamic(this, &UUW_Generador::OnBT_MEnergiaClicked);
     }
 
     if (BT_Salir)
     {
-        BT_Salir->OnClicked.AddDynamic(this, &UUW_Generador::OnBT_SalirClicked);
+        BT_Salir->OnClicked.AddUniqueDynamic(this, &UUW_Generador::OnBT_SalirClicked);
     }
 
 }
@@ -42,7 +42,7 @@ void UUW_Generador::OnBT_MEnergiaClicked()
 void UUW_Generador::OnBT_SalirClicked()
 {
     LimpiarGenerador();
-    HUD->BorrarInstancia(this);
+    //HUD->BorrarInstancia(this);
     HUD->AlternarWidget(this);
 }
 
